@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Section Fund</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Section Fund">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f1f5f4;--card:#fff;--fg:#152321;--sub:#62736f;--line:#dde6e3;--acc:#0f766e;--bad:#c62828;--badb:#fde8e6;--good:#1b7f3b;--goodb:#e3f4e8;box-sizing:border-box}
@@ -160,6 +167,9 @@ function start(){
     if(u)un=FB.watch('contacts',a=>{C={};a.forEach(x=>C[x.id]=x.phone);adm=true;document.body.classList.remove('ro');render()},()=>{toast('This account is not an admin.');FB.logout()});
     render()})}
 if(window.FB||window.FB_ERR)start();else window.addEventListener('fbready',start);
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.log("SW error",e)})})}
 </script>
 </body>
 </html>
