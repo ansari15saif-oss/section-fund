@@ -2,18 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Section Fund</title>
-<meta name="theme-color" content="#0f766e">
+<title>Fund Manager</title>
+<meta name="theme-color" content="#0a1514">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Section Fund">
+<meta name="apple-mobile-web-app-title" content="Fund Manager">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f1f5f4;--card:#fff;--fg:#152321;--sub:#62736f;--line:#dde6e3;--acc:#0f766e;--bad:#c62828;--badb:#fde8e6;--good:#1b7f3b;--goodb:#e3f4e8;box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1716;--card:#18221f;--fg:#e9f2ef;--sub:#93a8a3;--line:#2a3a36;--acc:#2dd4bf;--bad:#ff7b72;--badb:#3a1c1a;--good:#6fd179;--goodb:#17301a}}
+:root{color-scheme:dark;--bg:#0f1716;--card:#fff;--fg:#152321;--sub:#62736f;--line:#dde6e3;--acc:#0f766e;--bad:#c62828;--badb:#fde8e6;--good:#1b7f3b;--goodb:#e3f4e8;box-sizing:border-box}
+@media all{:root{--bg:#0f1716;--card:#18221f;--fg:#e9f2ef;--sub:#93a8a3;--line:#2a3a36;--acc:#2dd4bf;--bad:#ff7b72;--badb:#3a1c1a;--good:#6fd179;--goodb:#17301a}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:"Segoe UI",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0)}
 button,input,select{font:inherit;color:inherit}
@@ -51,10 +51,108 @@ label{display:grid;gap:4px;font-size:.85rem;color:var(--sub)}
 #fe{color:var(--bad);font-size:.85rem;min-height:1.1em}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0));background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:24px;font-weight:700;z-index:9}
 .ro .adm{display:none!important}
+
+/* ===== Aesthetic background ===== */
+html{background:#070d0c}
+body{background:transparent!important}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#12302b 0%,#0a1514 45%,#050a09 100%)}
+#bg svg{position:absolute;inset:0;width:100%;height:100%}
+.tile,.card,.mo,.chip{background:rgba(22,36,33,.72)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chip.on{background:var(--acc)!important}
+nav{background:rgba(10,20,18,.88)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+header b{letter-spacing:.3px}
+
+/* ===== Readability ===== */
+#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,9,.82) 0,rgba(5,10,9,.55) 140px,rgba(5,10,9,.2) 45%,rgba(5,10,9,.35) 100%)}
+header{position:sticky;top:0;z-index:4;max-width:none!important;padding:calc(10px + env(safe-area-inset-top,0)) max(14px,calc((100vw - 640px)/2 + 14px)) 10px!important;background:rgba(7,14,13,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #2a3a36}
+body{padding-top:0!important}
+header b{color:#fff;text-shadow:0 1px 3px #000}
+.btn.ghost{background:rgba(45,212,191,.14)!important;color:#e9fffb!important;border:1px solid #2dd4bf!important;font-weight:700}
+.btn:not(.ghost){background:#2dd4bf!important;color:#04201c!important}
+.empty,.meta,label,.tile small{color:#b4c8c3!important;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+nav button{color:#b4c8c3!important}nav button.on{color:#2dd4bf!important}
+.acts button{background:rgba(10,20,18,.6)!important;border-color:#3a4d48!important;color:#e9f2ef!important}
+.acts .p{background:#2dd4bf!important;color:#04201c!important;border-color:#2dd4bf!important}
+.chip{color:#e9f2ef!important}.chip.on{color:#04201c!important}
+#ff{background:#121d1a!important}
 </style>
 </head>
 <body class="ro">
-<header><div><b>💰 Section Fund</b><span id="live">● Connecting</span></div><button class="btn ghost" id="auth">Admin login</button></header>
+<div id="bg" aria-hidden="true"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="gl" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".18"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="800" fill="url(#gl)"/>
+<g opacity=".32"><g transform="translate(70 110) rotate(-18) scale(1)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#1f5b4f" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g><g opacity=".32"><g transform="translate(330 70) rotate(14) scale(0.9)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#6b5a2a" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g><g opacity=".32"><g transform="translate(210 200) rotate(-6) scale(0.8)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#2a4a63" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g><g opacity=".32"><g transform="translate(60 330) rotate(12) scale(0.9)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#2a4a63" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g><g opacity=".32"><g transform="translate(340 300) rotate(-14) scale(1)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#1f5b4f" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g><g opacity=".32"><g transform="translate(190 420) rotate(8) scale(0.85)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#6b5a2a" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g><g opacity=".32"><g transform="translate(80 560) rotate(-10) scale(1)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#6b5a2a" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g><g opacity=".32"><g transform="translate(330 520) rotate(16) scale(0.9)">
+<rect x="-70" y="-34" width="140" height="68" rx="6" fill="#1f5b4f" stroke="#d9c98a" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="-62" y="-27" width="124" height="54" rx="4" fill="none" stroke="#fff" stroke-opacity=".25" stroke-dasharray="3 3"/>
+<circle cx="0" cy="0" r="17" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".3"/>
+<text x="0" y="7" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#fff" fill-opacity=".7">₹</text>
+<text x="-52" y="-14" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text>
+<text x="52" y="22" text-anchor="end" font-family="Georgia,serif" font-size="11" fill="#fff" fill-opacity=".6">500</text></g></g>
+<g transform="translate(200 700)" opacity=".55">
+<!-- falling notes -->
+<g><rect x="-56" y="-190" width="112" height="52" rx="5" fill="#1f5b4f" stroke="#d9c98a" stroke-opacity=".4" transform="rotate(-6 0 -164)"/><text x="0" y="-157" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#fff" fill-opacity=".6" transform="rotate(-6 0 -164)">₹</text></g>
+<!-- hopper -->
+<path d="M-85 -120 L85 -120 L62 -78 L-62 -78 Z" fill="#17302b" stroke="#2dd4bf" stroke-opacity=".45" stroke-width="2"/>
+<!-- body -->
+<rect x="-110" y="-78" width="220" height="118" rx="14" fill="#0e1f1c" stroke="#2dd4bf" stroke-opacity=".5" stroke-width="2"/>
+<rect x="-92" y="-66" width="108" height="46" rx="8" fill="#050c0b" stroke="#2dd4bf" stroke-opacity=".4"/>
+<text x="-38" y="-33" text-anchor="middle" font-family="'Courier New',monospace" font-size="26" font-weight="700" fill="#2dd4bf" fill-opacity=".9">0500</text>
+<circle cx="48" cy="-50" r="5" fill="#2dd4bf"/>
+<circle cx="70" cy="-50" r="5" fill="#d9c98a" fill-opacity=".7"/>
+<circle cx="92" cy="-50" r="5" fill="#ff7b72" fill-opacity=".7"/>
+<rect x="30" y="-32" width="62" height="10" rx="5" fill="#17302b" stroke="#2dd4bf" stroke-opacity=".3"/>
+<!-- output slot + stack -->
+<rect x="-92" y="-8" width="184" height="12" rx="6" fill="#050c0b"/>
+<rect x="-80" y="-4" width="160" height="30" rx="4" fill="#1f5b4f" stroke="#d9c98a" stroke-opacity=".4"/>
+<rect x="-76" y="8" width="152" height="3" fill="#fff" fill-opacity=".15"/>
+<rect x="-76" y="16" width="152" height="3" fill="#fff" fill-opacity=".15"/>
+<!-- feet -->
+<rect x="-100" y="40" width="28" height="8" rx="3" fill="#17302b"/><rect x="72" y="40" width="28" height="8" rx="3" fill="#17302b"/>
+</g>
+</svg></div>
+<header><div><b>💰 Fund Manager</b><span id="live">● Connecting</span></div><button class="btn ghost" id="auth">Admin login</button></header>
 <main id="main"><div class="empty">Loading…</div></main>
 <nav id="nav"><button data-t="jama"><span>💰</span>Collect</button><button data-t="kharch"><span>🧾</span>Expenses</button><button data-t="mem"><span>👥</span>Members</button><button data-t="funds"><span>🎯</span>Funds</button></nav>
 <div id="toast" hidden></div>
